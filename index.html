@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitaciones Digitales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Great+Vibes&family=Josefin+Sans:wght@100;300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#fdf6f0;font-family:'Josefin Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;cursor:none}
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:#c8697a;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(42px,10vw,72px);color:#c8697a;text-align:center;margin-bottom:6px}
+.sub{font-size:10px;letter-spacing:.5em;color:#c9a96e;text-transform:uppercase;text-align:center;margin-bottom:48px}
+.cards{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;max-width:700px}
+.card{background:#fff;border:1px solid #f2cdd3;padding:40px 32px;text-align:center;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;flex:1;min-width:240px;cursor:none;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#f2cdd3,#c9a96e,#f2cdd3)}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(200,105,122,.15)}
+.card .emoji{font-size:48px;margin-bottom:16px;display:block}
+.card .ctitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;font-weight:300;color:#3a2230;margin-bottom:8px}
+.card .cdesc{font-size:11px;letter-spacing:.2em;color:#7a4f5a;line-height:1.6}
+.card .ctag{display:inline-block;margin-top:16px;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:#c8697a;border:1px solid #c8697a;padding:6px 14px}
+.footer{margin-top:48px;font-size:10px;letter-spacing:.3em;color:#c9a96e;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<h1>Invitaciones</h1>
+<p class="sub">digitales · elegantes · únicas</p>
+<div class="cards">
+  <a class="card" href="/valentina-15/">
+    <span class="emoji">🌸</span>
+    <div class="ctitle">15 Años</div>
+    <div class="ctitle" style="font-size:20px">Valentina</div>
+    <div class="cdesc">Sábado 14 de Junio<br>Salón Versailles · 20:30 hs</div>
+    <span class="ctag">Ver invitación</span>
+  </a>
+  <a class="card" href="/sofia-babyshower/">
+    <span class="emoji">🍼</span>
+    <div class="ctitle">Baby Shower</div>
+    <div class="ctitle" style="font-size:20px">Sofía</div>
+    <div class="cdesc">Domingo 22 de Junio<br>Casa familiar · 15:00 hs</div>
+    <span class="ctag">Ver invitación</span>
+  </a>
+</div>
+<p class="footer">© Invitaciones Digitales 2025</p>
+<script>
+const c=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+</script>
+</body>
+</html>

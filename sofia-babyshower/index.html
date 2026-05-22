@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower – Sofía</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--sky:#bde0fe;--mint:#caffbf;--peach:#ffcbcb;--sand:#fefae0;--lilac:#d8b4fe;--navy:#264653;--mid:#457b9d;--white:#fff;--light:#f8fbff}
+html{scroll-behavior:smooth}
+body{background:var(--sand);font-family:'DM Sans',sans-serif;color:var(--navy);overflow-x:hidden;cursor:none}
+
+#cur{position:fixed;width:22px;height:22px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);font-size:18px;line-height:1;transition:transform .08s}
+
+/* bubbles */
+.bwrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bub{position:absolute;bottom:-80px;border-radius:50%;opacity:.15;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:.15}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+
+/* nav */
+#nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:800;display:flex;flex-direction:column;gap:10px}
+.nd{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mid);background:transparent;cursor:none;transition:background .3s,transform .2s}
+.nd.active,.nd:hover{background:var(--mid);transform:scale(1.3)}
+
+/* sections */
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;position:relative;overflow:hidden}
+section:not(#s0){border-top:1px solid rgba(189,224,254,.4)}
+
+.sec-title{font-family:'Pacifico',cursive;font-size:clamp(28px,6vw,40px);color:var(--navy);text-align:center;margin-bottom:4px}
+.sec-sub{font-size:10px;letter-spacing:.45em;color:var(--mid);text-transform:uppercase;text-align:center;margin-bottom:32px}
+
+/* ── S0 HERO ── */
+#s0{background:var(--sand)}
+.blob{position:absolute;border-radius:60% 40% 55% 45%/50% 55% 45% 50%;opacity:.2;animation:bm 10s ease-in-out infinite alternate}
+.blob.a{width:500px;height:500px;background:var(--sky);top:-80px;left:-120px}
+.blob.b{width:340px;height:340px;background:var(--peach);bottom:-60px;right:-80px;animation-delay:-5s}
+.blob.c{width:200px;height:200px;background:var(--lilac);top:15%;right:8%;animation-delay:-3s}
+@keyframes bm{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(18px,12px) rotate(7deg)}}
+.htag{font-size:11px;letter-spacing:.5em;color:var(--mid);text-transform:uppercase;font-weight:300;opacity:0;animation:pi .8s .2s forwards;position:relative;z-index:1}
+.hemo{font-size:clamp(60px,14vw,100px);display:block;margin:12px auto;animation:bounce 2s .5s ease-in-out infinite;position:relative;z-index:1}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.htitle{font-family:'Pacifico',cursive;font-size:clamp(34px,9vw,66px);color:var(--navy);opacity:0;animation:pi 1s .6s forwards;position:relative;z-index:1;text-align:center}
+.hname{font-family:'Playfair Display',serif;font-size:clamp(24px,6vw,48px);font-style:italic;color:var(--navy);margin-top:4px;opacity:0;animation:pi 1s 1s forwards;position:relative;z-index:1;text-align:center}
+.hsub{font-size:14px;font-weight:300;color:var(--mid);margin-top:8px;opacity:0;animation:pi 1s 1.3s forwards;position:relative;z-index:1;text-align:center}
+@keyframes pi{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* ── cards base ── */
+.ic{background:var(--white);border-radius:18px;padding:22px 18px;text-align:center}
+.ic .ii{font-size:28px;margin-bottom:8px}
+.ic .il{font-size:9px;letter-spacing:.4em;color:var(--mid);text-transform:uppercase;margin-bottom:5px}
+.ic .iv{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--navy);line-height:1.4}
+
+/* info grid */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:500px;width:100%}
+.ic-full{grid-column:1/-1;background:linear-gradient(135deg,var(--sky),var(--lilac))}
+
+/* countdown */
+.cd{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.cdb{background:var(--navy);border-radius:12px;padding:12px 16px;text-align:center;min-width:56px}
+.cdb .cn{font-family:'Playfair Display',serif;font-size:30px;color:var(--white);line-height:1}
+.cdb .cl{font-size:8px;letter-spacing:.3em;color:var(--sky);text-transform:uppercase;margin-top:2px}
+
+/* mapa */
+.map-wrap{width:100%;max-width:540px;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(38,70,83,.1)}
+.map-wrap iframe{width:100%;height:280px;border:none;display:block}
+.map-acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.map-btn{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:100px;border:1.5px solid var(--navy);color:var(--navy);transition:background .3s,color .3s;cursor:none}
+.map-btn:hover,.map-btn.fill{background:var(--navy);color:var(--white)}
+
+/* rsvp */
+.rsvp-box{max-width:470px;width:100%;display:flex;flex-direction:column;gap:13px}
+.rsvp-box input,.rsvp-box select,.rsvp-box textarea{width:100%;padding:13px 16px;border:1.5px solid rgba(189,224,254,.8);border-radius:12px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--navy);outline:none;transition:border-color .3s;resize:none}
+.rsvp-box input:focus,.rsvp-box select:focus,.rsvp-box textarea:focus{border-color:var(--mid)}
+.rsvp-box label{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:5px}
+.rsvp-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.btn-rsvp{background:var(--navy);color:var(--white);border:none;border-radius:100px;padding:16px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:none;transition:background .3s;width:100%}
+.btn-rsvp:hover{background:var(--mid)}
+#rsvp-ok{display:none;text-align:center;padding:28px 16px}
+#rsvp-ok .oi{font-size:52px;margin-bottom:12px}
+#rsvp-ok p{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--mid)}
+
+/* regalos */
+.gift-intro{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--mid);text-align:center;max-width:380px;line-height:1.7;margin-bottom:26px}
+.gift-opts{display:flex;flex-direction:column;gap:13px;width:100%;max-width:430px}
+.gc{background:var(--white);border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gc .gi2{display:flex;align-items:center;gap:12px}
+.gc .gico{font-size:26px}
+.gc .gt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:3px}
+.gc .gv{font-family:'Playfair Display',serif;font-size:14px;color:var(--mid)}
+.copy-btn{background:transparent;border:1.5px solid var(--mid);color:var(--mid);border-radius:100px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.25em;text-transform:uppercase;padding:7px 13px;cursor:none;transition:background .3s,color .3s;white-space:nowrap}
+.copy-btn:hover,.copy-btn.cp{background:var(--mid);color:#fff}
+.mp-btn{display:inline-flex;align-items:center;gap:9px;background:#009ee3;color:#fff;text-decoration:none;padding:13px 26px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-top:6px;transition:background .3s;cursor:none}
+.mp-btn:hover{background:#007ab8}
+.lista-link{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;padding:12px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;transition:background .3s,color .3s;cursor:none;margin-top:6px}
+.lista-link:hover{background:var(--navy);color:#fff}
+
+/* canciones */
+.song-intro{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--mid);text-align:center;max-width:380px;line-height:1.7;margin-bottom:26px}
+.sf{max-width:430px;width:100%;display:flex;flex-direction:column;gap:11px}
+.sf input{width:100%;padding:13px 16px;border:1.5px solid rgba(189,224,254,.8);border-radius:12px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--navy);outline:none;transition:border-color .3s}
+.sf input:focus{border-color:var(--mid)}
+.sf label{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:4px}
+.btn-song{background:transparent;border:1.5px solid var(--navy);color:var(--navy);border-radius:100px;padding:13px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;cursor:none;transition:background .3s,color .3s;width:100%}
+.btn-song:hover{background:var(--navy);color:#fff}
+.sl{max-width:430px;width:100%;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.si{background:var(--white);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:11px;animation:pi .4s both}
+.si .sn{font-size:12px;color:var(--mid);min-width:16px}
+.si .sti{font-size:13px;color:var(--navy)}
+.si .sar{font-size:11px;color:var(--mid)}
+
+/* galería */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;width:100%}
+.gph{aspect-ratio:1;background:linear-gradient(135deg,var(--sky),var(--lilac));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.gnote{font-size:11px;letter-spacing:.2em;color:var(--mid);margin-top:12px;text-align:center}
+
+/* gender reveal */
+#s-gender{background:var(--navy);color:var(--white);min-height:60vh}
+.gr-box{text-align:center;max-width:400px}
+.gr-title{font-family:'Pacifico',cursive;font-size:clamp(24px,5vw,36px);color:var(--sky);margin-bottom:16px}
+.gr-sub{font-size:13px;font-weight:300;color:rgba(255,255,255,.7);margin-bottom:28px;line-height:1.6}
+.gr-btn{background:transparent;border:2px solid var(--sky);color:var(--sky);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding:16px 36px;border-radius:100px;cursor:none;transition:background .3s,color .3s}
+.gr-btn:hover{background:var(--sky);color:var(--navy)}
+#reveal-result{display:none;margin-top:24px;font-size:56px;animation:pop .5s cubic-bezier(.17,.67,.83,.67)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#reveal-msg{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--white);margin-top:12px;display:none}
+
+/* cierre */
+#s-cierre{background:var(--sand);min-height:60vh}
+.cf{font-size:52px;margin-bottom:16px;animation:bounce 3s ease-in-out infinite}
+.cm{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,3.5vw,22px);color:var(--mid);text-align:center;max-width:400px;line-height:1.7;margin-bottom:22px}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#fff;text-decoration:none;padding:14px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s;cursor:none}
+.wa-btn:hover{background:#1da851}
+
+@media(max-width:480px){
+  .info-grid{grid-template-columns:1fr}
+  .ic-full{grid-column:auto}
+  .rsvp-row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="cur">🍼</div>
+<div class="bwrap" id="bwrap"></div>
+
+<nav id="nav">
+  <button class="nd active" onclick="goTo('s0')" title="Inicio"></button>
+  <button class="nd" onclick="goTo('s1')" title="Detalles"></button>
+  <button class="nd" onclick="goTo('s2')" title="Ubicación"></button>
+  <button class="nd" onclick="goTo('s3')" title="Confirmar"></button>
+  <button class="nd" onclick="goTo('s4')" title="Regalos"></button>
+  <button class="nd" onclick="goTo('s5')" title="Canciones"></button>
+  <button class="nd" onclick="goTo('s6')" title="Galería"></button>
+  <button class="nd" onclick="goTo('s-gender')" title="Gender Reveal"></button>
+</nav>
+
+<!-- ══ S0 HERO ══ -->
+<section id="s0">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <p class="htag">Estás invitado/a</p>
+  <span class="hemo">🍼</span>
+  <h1 class="htitle">Baby Shower</h1>
+  <p class="hname">de Sofía</p>
+  <p class="hsub">Un bebé especial está en camino ✨</p>
+</section>
+
+<!-- ══ S1 DETALLES ══ -->
+<section id="s1" style="background:var(--light)">
+  <div class="sec-title">Los Detalles</div>
+  <p class="sec-sub">toda la información</p>
+  <div class="info-grid">
+    <div class="ic"><div class="ii">📅</div><div class="il">Fecha</div><div class="iv">Domingo<br>22 de Junio, 2025</div></div>
+    <div class="ic"><div class="ii">⏰</div><div class="il">Hora</div><div class="iv">15:00 hs<br>Ingreso 14:45</div></div>
+    <div class="ic"><div class="ii">📍</div><div class="il">Lugar</div><div class="iv">Casa de la familia<br>Urquiza 452, 1° piso</div></div>
+    <div class="ic"><div class="ii">👶</div><div class="il">¿Para quién?</div><div class="iv">Sofía Valentina<br>García</div></div>
+    <div class="ic ic-full">
+      <div class="il" style="margin-bottom:10px">Faltan</div>
+      <div class="cd">
+        <div class="cdb"><div class="cn" id="c-d">--</div><div class="cl">días</div></div>
+        <div class="cdb"><div class="cn" id="c-h">--</div><div class="cl">horas</div></div>
+        <div class="cdb"><div class="cn" id="c-m">--</div><div class="cl">min</div></div>
+        <div class="cdb"><div class="cn" id="c-s">--</div><div class="cl">seg</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S2 UBICACIÓN ══ -->
+<section id="s2" style="background:var(--sand)">
+  <div class="sec-title">Cómo Llegar</div>
+  <p class="sec-sub">ubicación del evento</p>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.1!2d-64.2667!3d-27.7833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQ3JzAwLjAiUyA2NMKwMTYnMDAuMCJX!5e0!3m2!1ses!2sar!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+  <div class="map-acts">
+    <a class="map-btn fill" href="https://maps.google.com/?q=Urquiza+452+Santiago+del+Estero" target="_blank">📍 Google Maps</a>
+    <a class="map-btn" href="https://waze.com/ul?q=Urquiza+452+Santiago+del+Estero" target="_blank">🚗 Waze</a>
+  </div>
+</section>
+
+<!-- ══ S3 RSVP ══ -->
+<section id="s3" style="background:var(--light)">
+  <div class="sec-title">Confirmá Asistencia</div>
+  <p class="sec-sub">antes del 15 de junio</p>
+  <div id="rsvp-wrap">
+    <div class="rsvp-box">
+      <div><label>Tu nombre completo</label><input type="text" id="rn" placeholder="Ej: Laura Pérez"></div>
+      <div class="rsvp-row">
+        <div><label>¿Asistís?</label>
+          <select id="ra"><option value="">Seleccioná...</option><option value="si">✅ Sí, voy</option><option value="no">❌ No puedo</option></select>
+        </div>
+        <div><label>Personas</label>
+          <select id="rq"><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option></select>
+        </div>
+      </div>
+      <div><label>Restricciones alimenticias</label><input type="text" id="rf" placeholder="Vegetariano, celíaco... (opcional)"></div>
+      <div><label>Mensaje para Sofía (opcional)</label><textarea id="rm" rows="3" placeholder="Escribile algo lindo a la mamá..."></textarea></div>
+      <button class="btn-rsvp" onclick="submitRsvp()">Confirmar por WhatsApp 💛</button>
+    </div>
+  </div>
+  <div id="rsvp-ok"><div class="oi">🌸</div><p id="rom">¡Gracias! Tu asistencia fue confirmada.</p></div>
+</section>
+
+<!-- ══ S4 REGALOS ══ -->
+<section id="s4" style="background:var(--sand)">
+  <div class="sec-title">Mesa de Regalos</div>
+  <p class="sec-sub">para el bebé y la mamá</p>
+  <p class="gift-intro">Si querés hacerle un regalo a Sofía y al bebé,<br>te dejamos estas opciones con todo el amor 🎁</p>
+  <div class="gift-opts">
+    <div class="gc">
+      <div class="gi2"><div class="gico">🏦</div><div><div class="gt">Transferencia</div><div class="gv">CBU: 0000003100098765432101</div></div></div>
+      <button class="copy-btn" onclick="cp('0000003100098765432101',this)">Copiar</button>
+    </div>
+    <div class="gc">
+      <div class="gi2"><div class="gico">💳</div><div><div class="gt">Alias</div><div class="gv">sofia.baby.shower</div></div></div>
+      <button class="copy-btn" onclick="cp('sofia.baby.shower',this)">Copiar</button>
+    </div>
+    <div class="gc" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <div class="gi2"><div class="gico">💙</div><div><div class="gt">Mercado Pago</div><div class="gv">Enviá directo a la cuenta</div></div></div>
+      <a class="mp-btn" href="https://mpago.la/ejemplo" target="_blank">Enviar por Mercado Pago</a>
+    </div>
+    <div class="gc" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <div class="gi2"><div class="gico">🛍️</div><div><div class="gt">Lista en tienda</div><div class="gv">Regalos sugeridos en Frávega</div></div></div>
+      <a class="lista-link" href="https://www.fravega.com" target="_blank">Ver lista de regalos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S5 CANCIONES ══ -->
+<section id="s5" style="background:var(--light)">
+  <div class="sec-title">Sugerí una Canción</div>
+  <p class="sec-sub">para el playlist de la fiesta</p>
+  <p class="song-intro">¿Qué canción no puede faltar?<br>¡Mandá tu sugerencia y la sumamos! 🎶</p>
+  <div class="sf">
+    <div><label>Nombre de la canción</label><input type="text" id="st" placeholder="Ej: A Tiempo"></div>
+    <div><label>Artista</label><input type="text" id="sa" placeholder="Ej: Gilda"></div>
+    <button class="btn-song" onclick="addSong()">Agregar al playlist ✦</button>
+  </div>
+  <div class="sl" id="sl">
+    <div class="si"><span class="sn">🎵</span><div><div class="sti">Bienvenido Amor</div><div class="sar">Varios artistas</div></div></div>
+    <div class="si"><span class="sn">🎵</span><div><div class="sti">Un nuevo ser</div><div class="sar">Canción de cuna</div></div></div>
+  </div>
+</section>
+
+<!-- ══ S6 GALERÍA ══ -->
+<section id="s6" style="background:var(--sand)">
+  <div class="sec-title">Galería</div>
+  <p class="sec-sub">momentos especiales</p>
+  <div class="gallery">
+    <div class="gph">🤰</div>
+    <div class="gph">🍼</div>
+    <div class="gph">💛</div>
+    <div class="gph">👶</div>
+    <div class="gph">🌸</div>
+    <div class="gph">✨</div>
+  </div>
+  <p class="gnote">✦ Las fotos de Sofía y el bebé van aquí ✦</p>
+</section>
+
+<!-- ══ GENDER REVEAL ══ -->
+<section id="s-gender">
+  <div class="gr-box">
+    <h2 class="gr-title">¡Gender Reveal! 🎊</h2>
+    <p class="gr-sub">¿Nena o nene?<br>El sexo del bebé será revelado en la fiesta.<br>¡Pero podés adivinar acá!</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="gr-btn" onclick="reveal('nena')">👧 Nena</button>
+      <button class="gr-btn" onclick="reveal('nene')">👦 Nene</button>
+    </div>
+    <div id="reveal-result"></div>
+    <p id="reveal-msg"></p>
+  </div>
+</section>
+
+<!-- ══ CIERRE ══ -->
+<section id="s-cierre">
+  <div class="cf">🌈</div>
+  <p class="cm">"Que este bebé llegue rodeado de todo el amor del mundo. ¡Los esperamos!"</p>
+  <p style="font-size:10px;letter-spacing:.4em;color:var(--mid);text-transform:uppercase;margin-bottom:22px">Con amor · La familia García 💛</p>
+  <a class="wa-btn" href="https://api.whatsapp.com/send?text=Te+invito+al+Baby+Shower+de+Sofía+🍼" target="_blank">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.533 5.851L.053 23.947a.5.5 0 0 0 .608.608l6.097-1.48A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882a9.88 9.88 0 0 1-5.039-1.374l-.361-.214-3.741.981.998-3.641-.235-.374A9.859 9.859 0 0 1 2.118 12C2.118 6.538 6.538 2.118 12 2.118c5.463 0 9.882 4.42 9.882 9.882 0 5.463-4.419 9.882-9.882 9.882z"/></svg>
+    Compartir invitación
+  </a>
+</section>
+
+<script>
+/* cursor */
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.style.position='fixed';cur.style.pointerEvents='none';cur.style.zIndex='9999';cur.style.transform='translate(-50%,-50%)'});
+
+/* bubbles */
+const bw=document.getElementById('bwrap');
+const cols=['var(--sky)','var(--mint)','var(--peach)','var(--lilac)'];
+for(let i=0;i<26;i++){const b=document.createElement('div');b.className='bub';const s=Math.random()*60+20;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*10}s`;bw.appendChild(b)}
+
+/* nav */
+const SIDS=['s0','s1','s2','s3','s4','s5','s6','s-gender','s-cierre'];
+const nds=document.querySelectorAll('.nd');
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const i=SIDS.indexOf(x.target.id);nds.forEach(n=>n.classList.remove('active'));if(i>=0)nds[i]?.classList.add('active')}}),{threshold:.4});
+SIDS.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+
+/* countdown */
+const ev=new Date('2025-06-22T15:00:00');
+function upCD(){let d=ev-new Date();if(d<0)d=0;document.getElementById('c-d').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('c-h').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('c-m').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('c-s').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0')}
+upCD();setInterval(upCD,1000);
+
+/* rsvp */
+function submitRsvp(){
+  const n=document.getElementById('rn').value.trim(),a=document.getElementById('ra').value;
+  if(!n||!a){alert('Por favor completá tu nombre y si asistís.');return}
+  const q=document.getElementById('rq').value,f=document.getElementById('rf').value,m=document.getElementById('rm').value;
+  window.open(`https://wa.me/5493814000000?text=${encodeURIComponent(`Baby Shower de Sofía\nNombre: ${n}\nAsistencia: ${a==='si'?'✅ Sí voy':'❌ No puedo'}\nPersonas: ${q}\nRest: ${f||'Ninguna'}\nMensaje: ${m||'—'}`)}`, '_blank');
+  document.getElementById('rsvp-wrap').style.display='none';
+  document.getElementById('rsvp-ok').style.display='block';
+  document.getElementById('rom').textContent=`¡Gracias, ${n}! Tu confirmación fue enviada 💛`;
+}
+
+/* copy */
+function cp(txt,btn){navigator.clipboard.writeText(txt).then(()=>{btn.textContent='¡Copiado!';btn.classList.add('cp');setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('cp')},2000)})}
+
+/* songs */
+function addSong(){const t=document.getElementById('st').value.trim(),a=document.getElementById('sa').value.trim();if(!t)return;const li=document.getElementById('sl'),d=document.createElement('div');d.className='si';d.innerHTML=`<span class="sn">🎵</span><div><div class="sti">${t}</div><div class="sar">${a||'—'}</div></div>`;li.appendChild(d);document.getElementById('st').value='';document.getElementById('sa').value=''}
+
+/* gender reveal */
+function reveal(g){
+  const r=document.getElementById('reveal-result'),m=document.getElementById('reveal-msg');
+  const isNena=g==='nena';
+  r.style.display='block';r.textContent=isNena?'🩷':'💙';
+  m.style.display='block';m.textContent=isNena?'¡Apostaste por una nena! 🌸 ¡Descubrilo en la fiesta!':'¡Apostaste por un nene! ⭐ ¡Descubrilo en la fiesta!';
+}
+</script>
+</body>
+</html>
